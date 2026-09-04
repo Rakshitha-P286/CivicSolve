@@ -23,20 +23,24 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    setMessage("");
     setLoading(true);
-
-    console.log("LOGIN FORM:", form);
+    setMessage("");
 
     try {
-      const response = await API.post("/auth/login", {
-        email: form.email,
-        password: form.password,
-      });
+      console.log("LOGIN FORM:", form);
+
+      const response = await API.post(
+        "/auth/login",
+        form
+      );
 
       console.log("LOGIN RESPONSE:", response.data);
 
-      localStorage.setItem("token", response.data.token);
+      localStorage.setItem(
+        "token",
+        response.data.token
+      );
+
       localStorage.setItem(
         "user",
         JSON.stringify(response.data.user)
@@ -44,33 +48,35 @@ function Login() {
 
       setMessage("Login successful! 🎉");
 
-      setTimeout(() => {
-        navigate("/dashboard");
-      }, 800);
+      navigate("/dashboard");
 
     } catch (error) {
       console.error("LOGIN ERROR:", error);
-      console.error("SERVER RESPONSE:", error.response?.data);
+      console.error(
+        "SERVER RESPONSE:",
+        error.response?.data
+      );
 
       setMessage(
         error.response?.data?.message ||
-        "Login failed. Please try again."
+          "Login failed. Please try again."
       );
+
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
 
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
 
-        <h1 className="text-3xl font-bold text-blue-600">
+        <h1 className="text-4xl font-bold text-blue-600 text-center">
           CivicSolve
         </h1>
 
-        <h2 className="mt-2 text-2xl font-bold">
+        <h2 className="mt-6 text-3xl font-bold">
           Welcome Back
         </h2>
 
@@ -80,28 +86,40 @@ function Login() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 space-y-4"
+          className="mt-8 space-y-5"
         >
 
-          <input
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="Email"
-            className="w-full rounded-lg border p-3"
-            required
-          />
+          <div>
+            <label className="mb-2 block font-semibold">
+              Email
+            </label>
 
-          <input
-            name="password"
-            type="password"
-            value={form.password}
-            onChange={handleChange}
-            placeholder="Password"
-            className="w-full rounded-lg border p-3"
-            required
-          />
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="Enter your email"
+              className="w-full rounded-lg border p-3"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              value={form.password}
+              onChange={handleChange}
+              placeholder="Enter your password"
+              className="w-full rounded-lg border p-3"
+              required
+            />
+          </div>
 
           <button
             type="submit"
@@ -114,10 +132,21 @@ function Login() {
         </form>
 
         {message && (
-          <p className="mt-4 rounded-lg bg-slate-100 p-3 text-center">
+          <div className="mt-5 rounded-lg bg-slate-100 p-4 text-center font-medium">
             {message}
-          </p>
+          </div>
         )}
+
+        <p className="mt-6 text-center text-slate-500">
+          Don't have an account?
+        </p>
+
+        <button
+          onClick={() => navigate("/register")}
+          className="mt-2 w-full rounded-lg border border-blue-600 p-3 font-semibold text-blue-600"
+        >
+          Create Account
+        </button>
 
       </div>
 
